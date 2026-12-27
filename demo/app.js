@@ -10,6 +10,7 @@ const alpha = document.querySelector("#alpha");
 const options = document.querySelectorAll("[data-example]");
 const panels = [0, 1].map((index) => {
   const panel = document.querySelector("#panel").content.firstElementChild.cloneNode(true);
+  panel.setAttribute("aria-label", "Comparison " + (index + 1));
   const background = panel.querySelector("input");
   background.setAttribute("aria-label", "Background " + (index + 1));
   for (const figure of panel.querySelectorAll("figure")) {
@@ -110,7 +111,7 @@ function render() {
   document.querySelector("#flip").disabled = a === 0;
   document.querySelector("#direction").textContent =
     a < 0
-      ? "Exploratory · Negative α reverses the color difference before clipping."
+      ? "Negative α reverses the color difference before clipping."
       : a === 0
         ? "Try −1 to move in the opposite direction."
         : a < 1
@@ -185,9 +186,16 @@ document.querySelector("#flip").onclick = () => {
   alpha.value = -Number(alpha.value);
   render();
 };
-document.querySelector("main").oninput = render;
+let frame;
+document.querySelector("main").oninput = () => {
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = undefined;
+    render();
+  });
+};
 document.querySelector("#reset").onclick = () => select("paper");
 document.querySelector('a[href="#method"]')?.addEventListener("click", () => {
-  document.querySelector("#method").open = true;
+  method.open = true;
 });
 select("paper");
