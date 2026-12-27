@@ -1,23 +1,17 @@
 # Interactive figure
 
-From the repository root, run `python3 -m http.server 8771 --bind 127.0.0.1` and open [the figure](http://127.0.0.1:8771/demo/). The browser loads [the compositing module](../src/composite.mjs) from the same origin. No build or external assets are required.
+[Open the demo](https://crabnon.github.io/research/onjo/) or run `python3 -m http.server 8771 --bind 127.0.0.1` from the repository root and open [localhost](http://127.0.0.1:8771/demo/).
 
-Each panel compares a fixed source with the adjusted color on one background. The two panels share the source and α. Select a color circle to edit it. Light & dark starts at α = 1.1, Reverse at −1 and Contrast loss at 1.4. The slider spans −2.5 to 2.5. **Flip sign** preserves the magnitude. Section 3.2 covers signed coefficients. The paper measures browser timing on [−2, 2] and numerical contrast on [0, 2].
+Choose a background or change the body color. Both panels share the same palette and α.
 
-- **Light & dark** shows opposite changes in brightness for the same source.
-- **Reverse** reflects the source through two midtone backgrounds. Flip the sign to recover the original.
-- **Contrast loss** uses blue on yellow, adapted from the [stress grid](../results/stress.json) at α = 1.4. The grid uses an encoded blue component of 13/16. The picker rounds it to 207/255, so the ratios differ slightly from the recorded case.
+| Example | α | What to look for |
+| --- | ---: | --- |
+| Light & dark | 1.1 | One color shifts in opposite directions. |
+| Reverse | −1 | Flip the sign to recover the source. |
+| Contrast loss | 1.4 | Blue loses contrast on yellow. |
 
-The displayed ratios use clipped linear RGB before display quantization. The figure reports the body fill only, excluding antialiasing at edges. All three fills use the same coefficient. The artwork uses the original palette with the body opacity normalized to one. The [WebGL benchmark](../experiments/) uses its own pinned icon corpus and execution protocol.
+The figure uses [the reference calculation](../src/composite.mjs). Ratios compare the opaque body with its background after clipping in linear RGB and before display rounding. The picker rounds the [stress grid](../results/stress.json) blue from 13/16 to 207/255.
 
-## Website integration
+The slider covers [−2.5, 2.5]. The [paper](../paper/markdown/manuscript.en.md) measures contrast on [0, 2] and browser timing on [−2, 2].
 
-Crab Canon serves the interactive figure at `/research/onjo/`. This repository owns the markup, styles, browser logic and color calculation. The website supplies navigation and its theme. To refresh the page from a sibling checkout, run these commands in the website repository.
-
-```sh
-node scripts/import-onjo.mjs ../onjo
-node scripts/import-onjo.mjs ../onjo --check
-npm run build
-```
-
-The standalone demo works without a website checkout. The ONJO checks do not deploy a site.
+The website imports the contents of `main`, the stylesheet and the script with its local calculation. It supplies navigation, lighting and credits.
