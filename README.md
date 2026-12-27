@@ -4,13 +4,13 @@ Can a graphic adapt to changing backgrounds with fixed source colors and a singl
 
 ## Overview
 
-[Demo](demo/) · [Paper](paper/markdown/manuscript.en.md) · [Code](src/composite.mjs) · [Lean proofs](lean/)
+[Demo](https://crabnon.github.io/research/onjo/) · [Paper](paper/markdown/manuscript.en.md) · [Code](src/composite.mjs) · [Lean proofs](lean/)
 
 Above one, α amplifies the difference between source and background. Negative α reverses it. Clipping can reduce contrast.
 
 ## Installation
 
-- **Demo** — Run `python3 -m http.server 8771 --bind 127.0.0.1` from the repository root, then [open the demo](http://127.0.0.1:8771/demo/).
+- **[Local demo](demo/)** — Run `python3 -m http.server 8771 --bind 127.0.0.1` from the repository root, then [open the demo](http://127.0.0.1:8771/demo/).
 - **Proofs** — With Elan installed, run `(cd lean && lake build)`.
 
 ## Data
