@@ -1,33 +1,39 @@
-# Project name
+# Opacity Is Not Just Opacity
 
-State the research question and the main finding, if established.
-
-<!-- Replace these prompts when starting a project. Omit unused sections and directories. -->
+Can a graphic adapt to changing backgrounds with fixed source colors and a single α?
 
 ## Overview
 
-Explain the idea in a few sentences. Link the paper, implementation, Lean proofs and interactive demo where available.
+[Demo](demo/) · [Paper](paper/markdown/manuscript.en.md) · [Code](src/composite.mjs) · [Lean proofs](lean/)
+
+Above one, α amplifies the difference between source and background. Negative α reverses it. Clipping can reduce contrast.
 
 ## Installation
 
-List prerequisites and tested setup commands. Include proof and demo commands when applicable.
+- **Demo** — Run `python3 -m http.server 8771 --bind 127.0.0.1` from the repository root, then [open the demo](http://127.0.0.1:8771/demo/).
+- **Proofs** — With Elan installed, run `(cd lean && lake build)`.
 
 ## Data
 
-Link the data sources and specify versions, access conditions, licenses and preparation steps.
+The [color grids](experiments/protocol.json) are deterministic. [Lucide 1.45.0 and Tol Vibrant](data/) are bundled with their licenses.
 
 ## Reproduction
 
-Give the exact commands to reproduce one main result. Identify the configuration, expected output and how to check it.
+Run `python3 scripts/check_results.py` with Python 3.12 to recompute the table from saved counts. Expect 267,937,558 improvements on 16 fixed backgrounds. [Recompute from scratch](results/REPRODUCTION.md#fresh-run).
 
 ## Results
 
-Link each main finding to its evidence. Include the baseline, metric and uncertainty where applicable.
+Contrast ratio at α = 1.1 versus α = 1 across all source–background pairs in each grid.
+
+| Population | Pairs | Improved | Worsened | Crossed 3:1 upward | Crossed 3:1 downward |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Fixed backgrounds](results/summary.csv) | 268,435,456 | 99.8145% | 0.1853% | 4.8346% | 0.0001% |
+| [Stress grid](results/stress.json) | 176,558,481 | 90.3672% | 9.3318% | 4.0703% | 0.0789% |
 
 ## Citation
 
-Provide the preferred citation once available.
+Chunran Zhang and Tianrui Li (corresponding author). 2026. *Opacity Is Not Just Opacity*. [arXiv:2609.14971](https://arxiv.org/abs/2609.14971v3) · [CITATION.cff](CITATION.cff)
 
 ## License
 
-State the terms approved for this project and link the license file.
+[MIT](LICENSE) for code. [Terms for the paper, artwork and data](NOTICE.md).

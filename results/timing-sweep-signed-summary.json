@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "os": "macOS 27.0",
+    "build": "26A428",
+    "model": "Mac16,8",
+    "chip": "Apple M4 Pro",
+    "cpu_cores": 14,
+    "memory_gb": 24
+  },
+  "total_frames": 241500,
+  "browsers": {
+    "chrome": {
+      "median_range": [
+        0.21999999992549418,
+        0.2300000000745058
+      ],
+      "means": {
+        "negative": 0.24344499999862165,
+        "conventional": 0.24395609756159345,
+        "expansion": 0.2415250000026077
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.0.0 Safari/537.36",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "elapsedMs": 19699.10000000149,
+      "zero_blocks": 0
+    },
+    "firefox": {
+      "median_range": [
+        0.2,
+        0.25
+      ],
+      "means": {
+        "negative": 0.232075,
+        "conventional": 0.23473170731707318,
+        "expansion": 0.23255
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:155.0) Gecko/20100101 Firefox/155.0",
+      "renderer": "Apple M1, or similar",
+      "elapsedMs": 18877,
+      "zero_blocks": 0
+    },
+    "webkit": {
+      "median_range": [
+        0.2,
+        0.25
+      ],
+      "means": {
+        "negative": 0.24677500000000002,
+        "conventional": 0.24458536585365853,
+        "expansion": 0.24855000000000002
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+      "renderer": "Apple GPU",
+      "elapsedMs": 19972,
+      "zero_blocks": 0
+    }
+  }
+}

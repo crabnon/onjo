@@ -1,0 +1,7 @@
+name = "onjo"
+version = "0.1.0"
+defaultTargets = ["Onjo"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Onjo"
