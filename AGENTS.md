@@ -10,5 +10,5 @@ If access fails, flag the gap before making decisions that depend on the guide.
 - Prefer the smallest change that solves the problem. Test it and report what remains unverified.
 - Preserve original data, negative results and author edits. Obtain approval before changing frozen protocols or final manuscripts, destructive actions or public releases.
 - Keep secrets and large artifacts out of Git. Record commands and lightweight evidence with the work.
-
-<!-- Add project-specific instructions here. -->
+- Run `ruff check .` and `ruff format --check .` for Python and `npx prettier@3.6.2 --check "{demo,experiments/browser,src,tests}/**/*.{js,mjs,css,html}"` for web code.
+- Keep the measured outputs and their recorded hashes intact when formatting source files.

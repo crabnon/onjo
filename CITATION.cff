@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using this work."
+title: "Opacity Is Not Just Opacity"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Chunran
+    orcid: "https://orcid.org/0009-0005-8865-2090"
+url: "https://arxiv.org/abs/2609.14971v3"
+preferred-citation:
+  type: article
+  title: "Opacity Is Not Just Opacity"
+  authors:
+    - family-names: Zhang
+      given-names: Chunran
+      orcid: "https://orcid.org/0009-0005-8865-2090"
+    - family-names: Li
+      given-names: Tianrui
+      orcid: "https://orcid.org/0000-0001-7780-104X"
+  year: 2026
+  journal: arXiv
+  url: "https://arxiv.org/abs/2609.14971v3"

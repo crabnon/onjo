@@ -1,0 +1,28 @@
+name: Check ONJO
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install ruff==0.17.8
+      - run: ruff check . && ruff format --check .
+      - run: npx --yes prettier@3.6.2 --check "{demo,experiments/browser,src,tests}/**/*.{js,mjs,css,html}"
+      - run: node --test tests/composite.test.mjs
+      - run: python3 scripts/check_results.py
+      - run: python3 -m unittest discover -s tests
+  proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+      - run: lake env lean Audit.lean
+        working-directory: lean

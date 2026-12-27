@@ -1,0 +1,104 @@
+\documentclass[sigconf,nonacm]{acmart}
+\setkeys{acmart.cls}{balance=false}
+
+% LaTeXML renders the standard ORCID metadata itself; add icons only in PDF.
+\usepackage{latexml}
+\iflatexml
+  \newcommand{\pdfauthororcid}[1]{}
+  \newcommand{\authororcid}{}
+\else
+  \usepackage{orcidlink}
+  \newcommand{\authororcid}{\,\orcidlink{0009-0005-8865-2090}}
+  \makeatletter
+  \newcommand{\pdfauthororcid}[1]{%
+    \g@addto@macro\addresses{\g@addto@macro\@currentauthors{{\@authorfont\,\orcidlink{#1}}}}}
+  \makeatother
+\fi
+\usepackage{stfloats}
+\usepackage{balance}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\acmConference[Preprint]{Preprint}{September 2026}{Online}
+\acmBooktitle{Preprint}
+\acmDOI{}
+\acmISBN{}
+\acmYear{2026}
+\copyrightyear{2026}
+\pagestyle{plain}
+
+\title{Opacity Is Not Just Opacity}
+\author{\texorpdfstring{Chunran Zhang\authororcid}{Chunran Zhang}}
+\orcid{0009-0005-8865-2090}
+\affiliation{%
+  \department{School of Computing and Artificial Intelligence}
+  \institution{Southwest Jiaotong University}
+  \city{Chengdu}
+  \country{China}}
+\email{chronis@my.swjtu.edu.cn}
+\author{Tianrui Li}
+\orcid{0000-0001-7780-104X}
+\authornote{Corresponding author.}
+\pdfauthororcid{0000-0001-7780-104X}
+\affiliation{%
+  \department{School of Computing and Artificial Intelligence}
+  \institution{Southwest Jiaotong University}
+  \city{Chengdu}
+  \country{China}}
+\email{trli@swjtu.edu.cn}
+\renewcommand{\shortauthors}{Chunran Zhang and Tianrui Li}
+\settopmatter{authorsperrow=2}
+
+\begin{document}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10010147.10010371.10010382</concept_id>
+<concept_desc>Computing methodologies~Rendering</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Computing methodologies~Rendering}
+\keywords{alpha compositing, color contrast, background adaptation, web graphics}
+\maketitle
+\hypersetup{pdfauthor={Chunran Zhang and Tianrui Li}}
+\setcounter{dbltopnumber}{1}
+
+\begingroup
+\setlength{\emergencystretch}{1em}
+\input{sections/introduction}
+\endgroup
+\input{sections/related-work}
+\input{sections/method}
+\begingroup
+\setlength{\emergencystretch}{1em}
+\input{sections/experiments}
+\par
+\endgroup
+\balance
+\begingroup
+\input{sections/conclusion}
+\endgroup
+
+\clearpage
+\nobalance
+\balance
+\begin{acks}
+\input{sections/acknowledgments}
+\end{acks}
+\bibliographystyle{ACM-Reference-Format}
+\begingroup
+\interlinepenalty=10000
+\setlength{\emergencystretch}{1em}
+\bibliography{references}
+\endgroup
+
+\clearpage
+\nobalance
+\appendix
+\interlinepenalty=10000
+\input{sections/appendix}
+\end{document}
