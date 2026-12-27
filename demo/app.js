@@ -36,7 +36,6 @@ probe.oninput = () => {
 method.ontoggle = render;
 
 function drawScales(ink, a) {
-  probe.value = a;
   document.querySelector("#probe-value").textContent = "α = " + a.toFixed(2);
   method.style.setProperty("--position", (100 * (a - min)) / (max - min) + "%");
   panels.forEach(({ background }, i) => {
@@ -107,6 +106,7 @@ function renderPanel({ panel, background, shapes, ratios }, ink, a) {
 function render() {
   const a = Number(alpha.value);
   const ink = decode(source.value);
+  probe.value = a;
   if (method.open) drawScales(ink, a);
   document.querySelector("#flip").disabled = a === 0;
   document.querySelector("#direction").textContent =
