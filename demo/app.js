@@ -5,20 +5,30 @@ const examples = {
   reverse: { colors: ["#e56b4f", "#b08a96", "#beaa80"], alpha: -1 },
   loss: { colors: ["#0000cf", "#ffff00", "#171722"], alpha: 1.4 },
 };
-const source = document.querySelector("#source");
+const colors = Array.from(document.querySelectorAll('input[type="color"]'));
+const [source, ...backgrounds] = colors;
 const alpha = document.querySelector("#alpha");
 const options = document.querySelectorAll("[data-example]");
-const panels = [0, 1].map((index) => {
+const mark = document.querySelector("#mark").content;
+const [, ...accents] = Array.from(mark.querySelectorAll("path"), (path) =>
+  decode(path.getAttribute("fill")),
+);
+const panels = backgrounds.map((background, index) => {
   const panel = document.querySelector("#panel").content.firstElementChild.cloneNode(true);
-  panel.setAttribute("aria-label", "Comparison " + (index + 1));
-  const background = panel.querySelector("input");
-  background.setAttribute("aria-label", "Background " + (index + 1));
-  for (const figure of panel.querySelectorAll("figure")) {
-    figure.prepend(document.querySelector("#mark").content.cloneNode(true));
-  }
-  const shapes = panel.querySelectorAll("svg");
+  const label = "Background " + (index + 1);
+  panel.setAttribute("aria-label", label);
+  const figures = Array.from(panel.querySelectorAll("figure"), (figure) => {
+    figure.prepend(mark.cloneNode(true));
+    return { paths: figure.querySelectorAll("path"), ratio: figure.querySelector("b") };
+  });
   document.querySelector("#canvases").append(panel);
-  return { panel, background, shapes, ratios: panel.querySelectorAll("b") };
+  return {
+    background,
+    label,
+    figures,
+    pair: panel.querySelector(".pair"),
+    factor: panel.querySelector(".factor"),
+  };
 });
 
 const method = document.querySelector("#method");
@@ -26,6 +36,7 @@ const probe = document.querySelector("#probe");
 const tracks = document.querySelectorAll(".track");
 const min = Number(alpha.min);
 const max = Number(alpha.max);
+const position = (value) => (100 * (value - min)) / (max - min) + "%";
 const steps = Math.round((max - min) / Number(alpha.step));
 probe.min = alpha.min;
 probe.max = alpha.max;
@@ -37,7 +48,7 @@ method.ontoggle = render;
 
 function drawScales(ink, a) {
   document.querySelector("#probe-value").textContent = "α = " + a.toFixed(2);
-  method.style.setProperty("--position", (100 * (a - min)) / (max - min) + "%");
+  method.style.setProperty("--position", position(a));
   panels.forEach(({ background }, i) => {
     const bg = decode(background.value);
     const track = tracks[i];
@@ -62,43 +73,39 @@ function drawScales(ink, a) {
 }
 
 function swatch(index) {
-  const input = panels[index].background;
+  const { background, label } = panels[index];
   const dot = document.createElement("span");
   dot.className = "swatch";
-  dot.style.backgroundColor = input.value;
-  dot.title = input.value.toUpperCase();
+  dot.style.backgroundColor = background.value;
+  dot.title = background.value.toUpperCase();
   dot.setAttribute("role", "img");
-  dot.setAttribute("aria-label", input.getAttribute("aria-label") + ", " + dot.title);
+  dot.setAttribute("aria-label", label + ", " + dot.title);
   return dot;
 }
 
-function renderPanel({ panel, background, shapes, ratios }, ink, a) {
+function renderPanel({ background, pair, factor, figures }, original, a) {
   const canvas = decode(background.value);
-  panel.style.background = background.value;
-  panel.style.color =
+  pair.style.background = background.value;
+  pair.style.color =
     contrast([0, 0, 0], canvas) > contrast([1, 1, 1], canvas) ? "#000000" : "#ffffff";
-  panel.querySelector(".factor").textContent = "Adjusted · α = " + a.toFixed(2);
-  const output = composite(ink, canvas, a);
-  const values = [ink, output].map((color, i) => {
-    shapes[i].querySelectorAll("path").forEach((path, j) => {
-      let fill = color;
-      if (j !== 0) {
-        const original = decode(path.getAttribute("fill"));
-        fill = i === 0 ? original : composite(original, canvas, a);
-      }
-      path.style.fill = "rgb(" + encode(fill).join(",") + ")";
+  factor.textContent = "Adjusted · α = " + a.toFixed(2);
+  const adjusted = original.map((color) => composite(color, canvas, a));
+  const [before, after] = [original, adjusted].map((palette, i) => {
+    const { paths, ratio } = figures[i];
+    paths.forEach((path, j) => {
+      path.style.fill = "rgb(" + encode(palette[j]).join(",") + ")";
     });
-    const ratio = contrast(color, canvas);
-    ratios[i].textContent = ratio.toFixed(2) + ":1";
-    return ratio;
+    const value = contrast(palette[0], canvas);
+    ratio.textContent = value.toFixed(2) + ":1";
+    return value;
   });
-  const delta = values[1] - values[0];
-  const change = luminance(output) - luminance(ink);
+  const delta = after - before;
+  const change = luminance(adjusted[0]) - luminance(original[0]);
   const light = Math.abs(change) < 1e-10 ? "unchanged" : change > 0 ? "lighter" : "darker";
   return {
     light,
-    before: values[0],
-    after: values[1],
+    before,
+    after,
     trend: Math.abs(delta) < 1e-10 ? "stays the same" : delta > 0 ? "rises" : "falls",
   };
 }
@@ -119,8 +126,7 @@ function render() {
           : a === 1
             ? "Move past one to expand the difference from each background."
             : "The same source moves farther from each background until channels reach their limits.";
-  document.querySelector("#value").value = "α " + a.toFixed(2);
-  const colors = [source, ...panels.map((p) => p.background)];
+  document.querySelector("#value").value = a.toFixed(2);
   for (const input of colors) input.nextElementSibling.textContent = input.value.toUpperCase();
   for (const button of options) {
     const match = colors.every(
@@ -128,7 +134,8 @@ function render() {
     );
     button.setAttribute("aria-pressed", String(match));
   }
-  const changes = panels.map((panel) => renderPanel(panel, ink, a));
+  const original = [ink, ...accents];
+  const changes = panels.map((panel) => renderPanel(panel, original, a));
   describe(changes, a);
 }
 
@@ -138,7 +145,7 @@ function describe(changes, a) {
     document
       .querySelector("#direction")
       .replaceChildren(
-        "At α = " + a.toFixed(2) + ", the body is " + first.light + " on\u00a0",
+        "The body is " + first.light + " on\u00a0",
         swatch(0),
         " and " + second.light + " on\u00a0",
         swatch(1),
@@ -152,31 +159,33 @@ function describe(changes, a) {
   } else if (a === 1) {
     note.textContent = "At one, the same source colors appear on both backgrounds.";
   } else if (crossings.length === 2) {
-    note.textContent = "Body contrast crosses 3∶1 on both backgrounds.";
+    note.textContent = "Contrast crosses 3∶1 on both backgrounds.";
   } else if (crossings.length === 1 && first.trend === second.trend) {
     const item = crossings[0];
-    note.textContent =
-      "Body contrast passes 3∶1 on the " + (item === first ? "first" : "second") + " background.";
+    note.textContent = "Contrast passes 3∶1 on background " + (item === first ? "1" : "2") + ".";
   } else if (first.trend !== second.trend) {
     note.replaceChildren(
-      "Body contrast " + first.trend + " on\u00a0",
+      "Contrast " + first.trend + " on\u00a0",
       swatch(0),
       " and " + second.trend + " on\u00a0",
       swatch(1),
       ".",
     );
   } else {
-    note.textContent = "Body contrast " + first.trend + " on both backgrounds.";
+    note.textContent = "Contrast " + first.trend + " on both backgrounds.";
   }
 }
 
 function select(name) {
-  [source.value, panels[0].background.value, panels[1].background.value] = examples[name].colors;
+  colors.forEach((input, i) => {
+    input.value = examples[name].colors[i];
+  });
   alpha.value = examples[name].alpha;
   render();
 }
 for (const option of options) option.onclick = () => select(option.dataset.example);
 for (const tick of document.querySelectorAll("[data-alpha]")) {
+  tick.style.setProperty("--position", position(Number(tick.dataset.alpha)));
   tick.onclick = () => {
     alpha.value = tick.dataset.alpha;
     render();
