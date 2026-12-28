@@ -340,7 +340,18 @@ math {
   font-size: 15px;
 }
 .outcome {
+  container-type: inline-size;
   margin: 24px 0;
+}
+/* Keep the controls below the result still as either sentence wraps. */
+@container (width < 26rem) {
+  #note,
+  #direction {
+    min-height: 2lh;
+  }
+  #note {
+    align-content: end;
+  }
 }
 .lesson {
   color: var(--quiet);
@@ -490,7 +501,7 @@ math {
     text-wrap: balance;
   }
   .outcome {
-    margin: 22px 0;
+    margin: 14px 0;
   }
 }
 
@@ -662,4 +673,16 @@ math {
   vertical-align: -0.04em;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+}
+
+@media (forced-colors: active) {
+  .pair,
+  .swatch,
+  .track {
+    forced-color-adjust: none;
+  }
+  .toolbar button[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
