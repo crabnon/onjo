@@ -122,10 +122,10 @@ function render() {
       : a === 0
         ? "Try −1 to move in the opposite direction."
         : a < 1
-          ? "Each adjusted color lies between its background and the source."
+          ? "Each color falls between its source and background."
           : a === 1
-            ? "Move past one to expand the difference from each background."
-            : "The same source moves farther from each background until channels reach their limits.";
+            ? "Go past one to move colors away from each background."
+            : "Colors move away from their backgrounds until they clip.";
   document.querySelector("#value").value = a.toFixed(2);
   for (const input of colors) input.nextElementSibling.textContent = input.value.toUpperCase();
   for (const button of options) {
@@ -155,9 +155,9 @@ function describe(changes, a) {
   const note = document.querySelector("#note");
   const crossings = changes.filter((item) => item.before < 3 && item.after >= 3);
   if (a === 0) {
-    note.textContent = "At zero, both adjusted logos disappear into the background.";
+    note.textContent = "At zero, both adjusted logos disappear.";
   } else if (a === 1) {
-    note.textContent = "At one, the same source colors appear on both backgrounds.";
+    note.textContent = "At one, both logos use the source colors.";
   } else if (crossings.length === 2) {
     note.textContent = "Contrast crosses 3∶1 on both backgrounds.";
   } else if (crossings.length === 1 && first.trend === second.trend) {
