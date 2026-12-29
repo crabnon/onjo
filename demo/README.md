@@ -1,6 +1,6 @@
 # Interactive figure
 
-[Open the demo](https://crabnon.org/research/onjo/) or run `python3 -m http.server 8771 --bind 127.0.0.1` from the repository root and open [localhost](http://127.0.0.1:8771/demo/).
+[Open the demo](https://crabnon.org/research/opacity-is-not-just-opacity/) or run `python3 -m http.server 8771 --bind 127.0.0.1` from the repository root and open [localhost](http://127.0.0.1:8771/demo/).
 
 Choose an example and drag Alpha. Each background shows the original on the left and the result on the right. Both share the same palette and α.
 

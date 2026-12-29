@@ -4,7 +4,7 @@ Can a graphic adapt to changing backgrounds with fixed source colors and a singl
 
 ## Overview
 
-[Demo](https://crabnon.org/research/onjo/) · [Paper](paper/markdown/manuscript.en.md) · [Code](src/composite.mjs) · [Lean proofs](lean/)
+[Demo](https://crabnon.org/research/opacity-is-not-just-opacity/) · [Paper](paper/markdown/manuscript.en.md) · [Code](src/composite.mjs) · [Lean proofs](lean/)
 
 Above one, α amplifies the difference between source and background. Negative α reverses it. Clipping can reduce contrast.
 
