@@ -15,3 +15,15 @@ The figure uses [the reference calculation](../src/composite.mjs). Ratios compar
 The slider covers [−2.5, 2.5]. The [paper](../paper/markdown/manuscript.en.md) measures contrast on [0, 2] and browser timing on [−2, 2].
 
 The website imports the contents of `main`, the stylesheet and the script with its local calculation. It supplies navigation, lighting and credits.
+
+## Edit the article
+
+Edit [index.mdx](index.mdx) and any local JSX in `components/`. Keep interactions in `app.js` and styles in `style.css`. React renders static markup at build time.
+
+From the Crab Canon website checkout, use Node 24 and run `npm ci` and `npm ci --prefix articles` once. Replace the path below with this repository's path. Build only reviewed sources.
+
+```sh
+npm run article -- ../project-name --preview
+```
+
+After edits, rebuild in another terminal with `npm run article -- ../project-name`. Verify with `npm run article -- ../project-name --check`. Commit the updated `index.html` with the source.
